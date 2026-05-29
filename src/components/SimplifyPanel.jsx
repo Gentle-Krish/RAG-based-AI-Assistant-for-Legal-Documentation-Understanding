@@ -28,10 +28,10 @@ export default function SimplifyPanel() {
       {/* Input */}
       <div
         className="rounded-2xl overflow-hidden"
-        style={{ border: "1px solid rgba(59,130,246,0.15)", background: "rgba(13,20,38,0.8)" }}
+        style={{ border: "1px solid var(--card-border)", background: "var(--card)" }}
       >
-        <div className="px-5 py-3.5" style={{ borderBottom: "1px solid rgba(59,130,246,0.08)" }}>
-          <p className="text-sm font-semibold" style={{ color: "#e2e8f0" }}>
+        <div className="px-5 py-3.5" style={{ borderBottom: "1px solid var(--card-border)" }}>
+          <p className="text-sm font-semibold" style={{ color: "var(--on-surface)" }}>
             Paste Legal Text to Simplify
           </p>
           <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
@@ -42,9 +42,9 @@ export default function SimplifyPanel() {
           <textarea
             className="w-full bg-transparent text-sm outline-none resize-none leading-relaxed"
             style={{
-              color: "#cbd5e1",
+              color: "var(--on-surface)",
               minHeight: "160px",
-              caretColor: "#60a5fa",
+              caretColor: "var(--primary)",
             }}
             placeholder="Paste a complex legal paragraph here…"
             value={inputText}
@@ -53,7 +53,7 @@ export default function SimplifyPanel() {
         </div>
         <div
           className="px-4 py-3 flex items-center justify-between"
-          style={{ borderTop: "1px solid rgba(59,130,246,0.08)" }}
+          style={{ borderTop: "1px solid var(--card-border)" }}
         >
           <span className="text-xs" style={{ color: "var(--text-muted)" }}>
             {inputText.length} characters
@@ -88,19 +88,19 @@ export default function SimplifyPanel() {
             {/* Simplified output */}
             <div
               className="rounded-2xl overflow-hidden"
-              style={{ border: "1px solid rgba(16,185,129,0.2)", background: "rgba(13,20,38,0.8)" }}
+              style={{ border: "1px solid var(--card-border)", background: "var(--card)" }}
             >
               <div
                 className="px-5 py-3 flex items-center gap-2"
-                style={{ borderBottom: "1px solid rgba(16,185,129,0.1)", background: "rgba(16,185,129,0.05)" }}
+                style={{ borderBottom: "1px solid var(--card-border)", background: "var(--success-glow)" }}
               >
-                <Sparkles size={15} color="#10b981" />
-                <span className="text-sm font-semibold" style={{ color: "#34d399" }}>
+                <Sparkles size={15} color="var(--success)" />
+                <span className="text-sm font-semibold" style={{ color: "var(--success)" }}>
                   Simplified Explanation
                 </span>
               </div>
               <div className="px-5 py-4">
-                <p className="text-sm leading-relaxed" style={{ color: "#cbd5e1" }}>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--on-surface)" }}>
                   {result.simplified}
                 </p>
               </div>
@@ -110,23 +110,23 @@ export default function SimplifyPanel() {
             {result.termsExplained?.length > 0 && (
               <div
                 className="rounded-2xl overflow-hidden"
-                style={{ border: "1px solid rgba(139,92,246,0.2)", background: "rgba(13,20,38,0.8)" }}
+                style={{ border: "1px solid var(--card-border)", background: "var(--card)" }}
               >
                 <button
                   className="w-full px-5 py-3 flex items-center justify-between"
                   style={{
-                    borderBottom: showTerms ? "1px solid rgba(139,92,246,0.1)" : "none",
-                    background: "rgba(139,92,246,0.05)",
+                    borderBottom: showTerms ? "1px solid var(--card-border)" : "none",
+                    background: "var(--primary-glow)",
                   }}
                   onClick={() => setShowTerms(!showTerms)}
                 >
-                  <span className="text-sm font-semibold" style={{ color: "#a78bfa" }}>
+                  <span className="text-sm font-semibold" style={{ color: "var(--primary)" }}>
                     📖 Legal Terms Explained ({result.termsExplained.length})
                   </span>
                   {showTerms ? (
-                    <ChevronUp size={16} color="#a78bfa" />
+                    <ChevronUp size={16} color="var(--primary)" />
                   ) : (
-                    <ChevronDown size={16} color="#a78bfa" />
+                    <ChevronDown size={16} color="var(--primary)" />
                   )}
                 </button>
                 <AnimatePresence>
@@ -142,11 +142,11 @@ export default function SimplifyPanel() {
                           <div key={i} className="flex flex-col gap-0.5">
                             <span
                               className="text-sm font-semibold"
-                              style={{ color: "#a78bfa" }}
+                              style={{ color: "var(--primary)" }}
                             >
                               {t.term}
                             </span>
-                            <span className="text-sm" style={{ color: "#94a3b8" }}>
+                            <span className="text-sm" style={{ color: "var(--text-muted)" }}>
                               {t.meaning}
                             </span>
                           </div>

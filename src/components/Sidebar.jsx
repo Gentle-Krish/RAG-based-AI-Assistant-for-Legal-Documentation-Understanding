@@ -21,47 +21,47 @@ export default function Sidebar({ document: doc }) {
       <div
         className="rounded-xl p-4"
         style={{
-          background: "rgba(17,24,39,0.8)",
-          border: "1px solid rgba(59,130,246,0.15)",
+          background: "var(--card)",
+          border: "1px solid var(--card-border)",
         }}
       >
         <div className="flex items-start gap-3 mb-3">
           <div
             className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-            style={{ background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.3)" }}
+            style={{ background: "var(--primary-glow)", border: "1px solid var(--primary-border)" }}
           >
-            <FileText size={18} color="#60a5fa" />
+            <FileText size={18} color="var(--primary)" />
           </div>
           <div className="min-w-0">
             <p
               className="text-xs font-medium mb-1 truncate"
-              style={{ color: "#94a3b8" }}
+              style={{ color: "var(--text-muted)" }}
             >
               Uploaded Document
             </p>
             <p
               className="text-sm font-semibold leading-tight break-words"
-              style={{ color: "#f8fafc" }}
+              style={{ color: "var(--on-surface)" }}
             >
               {doc?.name || "Employment_Agreement.pdf"}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 mt-3 pt-3" style={{ borderTop: "1px solid rgba(59,130,246,0.1)" }}>
+        <div className="flex flex-col gap-2 mt-3 pt-3" style={{ borderTop: "1px solid var(--card-border)" }}>
           <div className="flex items-center justify-between text-xs">
             <span style={{ color: "var(--text-muted)" }}>Pages</span>
-            <span style={{ color: "#cbd5e1" }}>{doc?.pages || 12}</span>
+            <span style={{ color: "var(--on-surface)" }}>{doc?.pages || 12}</span>
           </div>
           <div className="flex items-center justify-between text-xs">
             <span style={{ color: "var(--text-muted)" }}>Size</span>
-            <span style={{ color: "#cbd5e1" }}>{doc?.size || "2.4 MB"}</span>
+            <span style={{ color: "var(--on-surface)" }}>{doc?.size || "2.4 MB"}</span>
           </div>
           <div className="flex items-center justify-between text-xs">
             <span style={{ color: "var(--text-muted)" }}>Status</span>
             <span
               className="px-2 py-0.5 rounded-full text-xs font-medium"
-              style={{ background: "rgba(16,185,129,0.15)", color: "#10b981" }}
+              style={{ background: "var(--success-glow)", color: "var(--success)" }}
             >
               ✓ Processed
             </span>
@@ -73,8 +73,8 @@ export default function Sidebar({ document: doc }) {
       <div
         className="rounded-xl p-4"
         style={{
-          background: "rgba(17,24,39,0.8)",
-          border: "1px solid rgba(59,130,246,0.15)",
+          background: "var(--card)",
+          border: "1px solid var(--card-border)",
         }}
       >
         <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-muted)" }}>
@@ -84,7 +84,7 @@ export default function Sidebar({ document: doc }) {
         <CategoryBadge category={doc?.category || "Employment Agreement"} size="md" />
         <div className="mt-3">
           <div className="flex items-center justify-between text-xs mb-1.5">
-            <span style={{ color: "#94a3b8" }}>Confidence</span>
+            <span style={{ color: "var(--text-muted)" }}>Confidence</span>
             <ConfidenceBadge score={doc?.confidence || 0.94} size="sm" />
           </div>
           <div className="progress-bar">
@@ -100,8 +100,8 @@ export default function Sidebar({ document: doc }) {
       <div
         className="rounded-xl p-4"
         style={{
-          background: "rgba(17,24,39,0.8)",
-          border: "1px solid rgba(59,130,246,0.15)",
+          background: "var(--card)",
+          border: "1px solid var(--card-border)",
         }}
       >
         <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-muted)" }}>
@@ -114,14 +114,14 @@ export default function Sidebar({ document: doc }) {
               key={label}
               to={to}
               className="flex items-center justify-between p-2.5 rounded-lg text-sm no-underline transition-all duration-150 group"
-              style={{ color: "#94a3b8" }}
+              style={{ color: "var(--text-muted)" }}
               onMouseEnter={e => {
-                e.currentTarget.style.background = "rgba(59,130,246,0.08)";
-                e.currentTarget.style.color = "#60a5fa";
+                e.currentTarget.style.background = "var(--primary-glow)";
+                e.currentTarget.style.color = "var(--primary)";
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.color = "#94a3b8";
+                e.currentTarget.style.color = "var(--text-muted)";
               }}
             >
               <span className="flex items-center gap-2">

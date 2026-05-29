@@ -24,14 +24,14 @@ export default function AnswerCard({ answer }) {
       animate={{ opacity: 1, y: 0 }}
       className="rounded-2xl overflow-hidden"
       style={{
-        background: "rgba(13,20,38,0.8)",
-        border: "1px solid rgba(59,130,246,0.18)",
+        background: "var(--card)",
+        border: "1px solid var(--card-border)",
       }}
     >
       {/* Header */}
       <div
         className="px-5 py-3 flex items-center justify-between"
-        style={{ borderBottom: "1px solid rgba(59,130,246,0.1)", background: "rgba(37,99,235,0.05)" }}
+        style={{ borderBottom: "1px solid var(--card-border)", background: "var(--primary-glow)" }}
       >
         <div className="flex items-center gap-2 flex-wrap">
           <CategoryBadge category={answer.category} size="sm" />
@@ -41,9 +41,9 @@ export default function AnswerCard({ answer }) {
           onClick={handleCopy}
           className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-all"
           style={{
-            color: copied ? "#10b981" : "#60a5fa",
-            background: copied ? "rgba(16,185,129,0.1)" : "rgba(59,130,246,0.08)",
-            border: `1px solid ${copied ? "rgba(16,185,129,0.2)" : "rgba(59,130,246,0.2)"}`,
+            color: copied ? "var(--success)" : "var(--primary)",
+            background: copied ? "var(--success-glow)" : "var(--primary-glow)",
+            border: `1px solid ${copied ? "var(--success)" : "var(--primary-border)"}`,
           }}
         >
           {copied ? <CheckCheck size={13} /> : <Copy size={13} />}
@@ -53,7 +53,7 @@ export default function AnswerCard({ answer }) {
 
       {/* Answer */}
       <div className="px-5 py-4">
-        <p className="text-sm leading-relaxed" style={{ color: "#cbd5e1" }}>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--on-surface)" }}>
           {answer.answer}
         </p>
       </div>
@@ -62,7 +62,7 @@ export default function AnswerCard({ answer }) {
       {sourcesForAnswer.length > 0 && (
         <div
           className="px-5 py-4"
-          style={{ borderTop: "1px solid rgba(59,130,246,0.08)" }}
+          style={{ borderTop: "1px solid var(--card-border)" }}
         >
           <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-muted)" }}>
             📎 Source References

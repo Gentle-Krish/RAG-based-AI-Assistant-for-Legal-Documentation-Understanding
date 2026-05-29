@@ -375,3 +375,193 @@ button {
     clip-path: inset(0 0 0 0);
   }
 }
+
+/* ── Connected Timeline Stepper ────────────────────────────────────────────── */
+.timeline-container {
+  position: relative;
+  width: 100%;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 28px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-border), var(--secondary-border), var(--primary-border));
+  z-index: 0;
+}
+
+.step-node {
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 2px solid var(--primary-border);
+  color: var(--primary);
+  font-size: 1.125rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 10;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.step-node:hover {
+  border-color: var(--primary);
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px var(--primary-glow);
+}
+
+.timeline-card {
+  width: 100%;
+  flex: 1;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 12px 30px var(--primary-glow);
+}
+
+.timeline-card-icon {
+  width: 3rem; /* 48px */
+  height: 3rem; /* 48px */
+  border-radius: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--primary-glow);
+  border: 1px solid var(--primary-border);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-card:hover .timeline-card-icon {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.timeline-icon {
+  color: var(--primary);
+  transition: color 0.25s ease;
+}
+
+.timeline-card:hover .timeline-icon {
+  color: var(--on-primary);
+}
+
+@media (max-width: 1024px) {
+  .timeline-line {
+    display: none;
+  }
+}
+
+/* ── Content Alignment Container ───────────────────────────────────────────── */
+.content-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+
+.landing-section {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+@media (max-width: 768px) {
+  .content-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .landing-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* ── Premium Feature Cards ─────────────────────────────────────────────────── */
+.feature-card {
+  height: 100%;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-blue);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.75rem;
+  cursor: default;
+  position: relative;
+}
+
+.feature-card-icon {
+  width: 2.75rem; /* 44px */
+  height: 2.75rem; /* 44px */
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--primary-glow);
+  border: 1px solid var(--primary-border);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.feature-icon {
+  color: var(--primary);
+  transition: color 0.25s ease;
+}
+
+.feature-card-title {
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--on-surface);
+}
+
+.feature-card-description {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Premium Hover & Interactive Styles */
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+  box-shadow: 0 16px 36px var(--primary-glow);
+}
+
+.feature-card:hover .feature-card-icon {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: scale(1.05) rotate(2deg);
+}
+
+.feature-card:hover .feature-icon {
+  color: var(--on-primary);
+}
+
+
+

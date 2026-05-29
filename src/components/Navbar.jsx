@@ -52,7 +52,7 @@ export default function Navbar() {
         borderBottom: "1px solid var(--card-border)",
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div className="content-container h-16 flex items-center justify-between">
         {/* Logo */}
         <Link
           to="/"

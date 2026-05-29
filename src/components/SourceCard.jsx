@@ -13,24 +13,24 @@ export default function SourceCard({ source, compact = false, delay = 0 }) {
       transition={{ duration: 0.3, delay }}
       className="rounded-xl overflow-hidden"
       style={{
-        background: compact ? "rgba(13,20,38,0.6)" : "rgba(13,20,38,0.8)",
-        border: "1px solid rgba(59,130,246,0.12)",
+        background: "var(--card)",
+        border: "1px solid var(--card-border)",
       }}
     >
       {/* Header row */}
       <div
         className="flex items-center justify-between px-4 py-2.5 gap-3"
-        style={{ borderBottom: "1px solid rgba(59,130,246,0.08)", background: "rgba(37,99,235,0.04)" }}
+        style={{ borderBottom: "1px solid var(--card-border)", background: "var(--primary-glow)" }}
       >
         <div className="flex items-center gap-2.5">
           <div
             className="w-7 h-7 rounded-lg flex items-center justify-center"
-            style={{ background: "rgba(59,130,246,0.12)" }}
+            style={{ background: "var(--primary-glow)" }}
           >
-            <BookOpen size={13} color="#60a5fa" />
+            <BookOpen size={13} color="var(--primary)" />
           </div>
           <div>
-            <p className="text-xs font-semibold" style={{ color: "#94a3b8" }}>
+            <p className="text-xs font-semibold" style={{ color: "var(--on-surface)" }}>
               Page {source.pageNumber}
             </p>
             <p className="text-xs" style={{ color: "var(--text-muted)" }}>
@@ -52,7 +52,7 @@ export default function SourceCard({ source, compact = false, delay = 0 }) {
       <div className="px-4 py-3">
         <p
           className={`leading-relaxed ${compact ? "text-xs" : "text-sm"} line-clamp-${compact ? "3" : "5"}`}
-          style={{ color: "#94a3b8" }}
+          style={{ color: "var(--text-muted)" }}
         >
           {source.text}
         </p>

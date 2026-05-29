@@ -39,8 +39,8 @@ export default function UploadPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-64px)] py-12 px-4 sm:px-6">
-      <div className="max-w-2xl mx-auto">
+    <div className="min-h-[calc(100vh-64px)] py-16 content-container flex flex-col items-center">
+      <div className="max-w-2xl w-full">
         {/* Page Header */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}

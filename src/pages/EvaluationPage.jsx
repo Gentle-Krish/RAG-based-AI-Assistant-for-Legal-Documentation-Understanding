@@ -64,8 +64,8 @@ export default function EvaluationPage() {
   const proposed = evaluationMetrics.models[2]; // NyayaSaar
 
   return (
-    <div className="min-h-[calc(100vh-64px)] py-12 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-[calc(100vh-64px)] py-16 content-container flex flex-col items-center">
+      <div className="max-w-6xl w-full">
         {/* Page Header */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -79,7 +79,7 @@ export default function EvaluationPage() {
             <BarChart2 size={13} />
             System Evaluation & Metrics
           </div>
-          <h1 className="text-4xl font-bold font-display mb-3" style={{ color: "#f1f5f9" }}>
+          <h1 className="text-4xl font-bold font-display mb-3" style={{ color: "var(--on-surface)" }}>
             Evaluation Results
           </h1>
           <p className="text-base max-w-2xl mx-auto" style={{ color: "var(--text-muted)" }}>
@@ -132,7 +132,7 @@ export default function EvaluationPage() {
                 transition={{ delay: 0.15 + i * 0.06 }}
                 className="text-center"
               >
-                <p className="text-2xl font-bold" style={{ color: "#10b981" }}>
+                <p className="text-2xl font-bold" style={{ color: "var(--success)" }}>
                   {proposed.metrics[m.key]}{m.unit}
                 </p>
                 <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>{m.label}</p>
@@ -143,7 +143,7 @@ export default function EvaluationPage() {
 
         {/* ── Model Comparison Cards ─────────────────────────────────────────── */}
         <div className="mb-10">
-          <h2 className="text-xl font-bold font-display mb-5" style={{ color: "#e2e8f0" }}>
+          <h2 className="text-xl font-bold font-display mb-5" style={{ color: "var(--on-surface)" }}>
             Model Comparison
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -180,7 +180,7 @@ export default function EvaluationPage() {
                       return (
                         <div key={m.key}>
                           <div className="flex items-center justify-between mb-1.5">
-                            <span className="text-xs" style={{ color: "#94a3b8" }}>{m.label}</span>
+                            <span className="text-xs" style={{ color: "var(--text-muted)" }}>{m.label}</span>
                             <span className="text-xs font-bold" style={{ color: c.accent }}>
                               {val}{m.unit}
                             </span>
@@ -206,7 +206,7 @@ export default function EvaluationPage() {
 
         {/* ── Individual Metric Cards ────────────────────────────────────────── */}
         <div className="mb-10">
-          <h2 className="text-xl font-bold font-display mb-5" style={{ color: "#e2e8f0" }}>
+          <h2 className="text-xl font-bold font-display mb-5" style={{ color: "var(--on-surface)" }}>
             Proposed System — Key Metrics
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -234,15 +234,15 @@ export default function EvaluationPage() {
           style={{ background: "var(--card)", border: "1px solid var(--card-border)" }}
         >
           <div className="flex items-center gap-2 mb-5">
-            <Info size={16} color="#60a5fa" />
-            <h3 className="text-base font-semibold" style={{ color: "#e2e8f0" }}>Metric Definitions</h3>
+            <Info size={16} color="var(--primary)" />
+            <h3 className="text-base font-semibold" style={{ color: "var(--on-surface)" }}>Metric Definitions</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {metricRows.map((m) => (
               <div key={m.key} className="flex gap-3">
-                <CheckCircle size={14} color="#3b82f6" className="flex-shrink-0 mt-0.5" />
+                <CheckCircle size={14} color="var(--success)" className="flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold mb-0.5" style={{ color: "#94a3b8" }}>{m.label}</p>
+                  <p className="text-sm font-semibold mb-0.5" style={{ color: "var(--text-muted)" }}>{m.label}</p>
                   <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>{m.description}</p>
                 </div>
               </div>

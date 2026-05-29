@@ -22,16 +22,16 @@ export default function SummaryCard({ type, data, delay = 0 }) {
       transition={{ duration: 0.35, delay }}
       className="rounded-2xl overflow-hidden"
       style={{
-        background: "rgba(13,20,38,0.8)",
-        border: "1px solid rgba(59,130,246,0.12)",
+        background: "var(--card)",
+        border: "1px solid var(--card-border)",
       }}
     >
       {/* Card header */}
       <div
         className="flex items-center gap-3 px-5 py-3.5"
         style={{
-          borderBottom: "1px solid rgba(59,130,246,0.08)",
-          background: "rgba(37,99,235,0.04)",
+          borderBottom: "1px solid var(--card-border)",
+          background: "var(--primary-glow)",
         }}
       >
         <div
@@ -40,7 +40,7 @@ export default function SummaryCard({ type, data, delay = 0 }) {
         >
           <Icon size={16} color={cfg.color} />
         </div>
-        <h3 className="text-sm font-semibold" style={{ color: "#e2e8f0" }}>
+        <h3 className="text-sm font-semibold" style={{ color: "var(--on-surface)" }}>
           {cfg.label}
         </h3>
       </div>
@@ -48,13 +48,13 @@ export default function SummaryCard({ type, data, delay = 0 }) {
       {/* Card body */}
       <div className="px-5 py-4">
         {type === "overview" && (
-          <p className="text-sm leading-relaxed" style={{ color: "#94a3b8" }}>{data}</p>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{data}</p>
         )}
 
         {type === "keyPoints" && (
           <ul className="flex flex-col gap-2">
             {data.map((pt, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm" style={{ color: "#94a3b8" }}>
+              <li key={i} className="flex items-start gap-2 text-sm" style={{ color: "var(--text-muted)" }}>
                 <span
                   className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5"
                   style={{ background: "rgba(139,92,246,0.15)", color: "#a78bfa" }}
@@ -71,7 +71,7 @@ export default function SummaryCard({ type, data, delay = 0 }) {
           <div className="flex flex-col gap-2.5">
             {data.map((d, i) => (
               <div key={i} className="flex items-center justify-between">
-                <span className="text-sm" style={{ color: "#64748b" }}>{d.label}</span>
+                <span className="text-sm" style={{ color: "var(--text-secondary)" }}>{d.label}</span>
                 <span
                   className="text-xs font-semibold px-2.5 py-1 rounded-full"
                   style={{ background: "rgba(52,211,153,0.12)", color: "#34d399" }}
@@ -98,9 +98,9 @@ export default function SummaryCard({ type, data, delay = 0 }) {
                   {p.name[0]}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold" style={{ color: "#e2e8f0" }}>{p.name}</p>
+                  <p className="text-sm font-semibold" style={{ color: "var(--on-surface)" }}>{p.name}</p>
                   <p className="text-xs" style={{ color: "#f59e0b" }}>{p.role}</p>
-                  <p className="text-xs mt-0.5" style={{ color: "#64748b" }}>{p.address}</p>
+                  <p className="text-xs mt-0.5" style={{ color: "var(--text-secondary)" }}>{p.address}</p>
                 </div>
               </div>
             ))}
@@ -110,7 +110,7 @@ export default function SummaryCard({ type, data, delay = 0 }) {
         {type === "risks" && (
           <ul className="flex flex-col gap-2">
             {data.map((r, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm" style={{ color: "#94a3b8" }}>
+              <li key={i} className="flex items-start gap-2 text-sm" style={{ color: "var(--text-muted)" }}>
                 <AlertTriangle size={14} color="#f87171" className="flex-shrink-0 mt-0.5" />
                 {r}
               </li>

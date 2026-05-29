@@ -65,14 +65,14 @@ export default function UploadBox({ onFileSelect }) {
               minHeight: "260px",
               padding: "2.5rem",
               border: dragOver
-                ? "2px dashed #3b82f6"
+                ? "2px dashed var(--primary)"
                 : error
-                ? "2px dashed #ef4444"
-                : "2px dashed rgba(59,130,246,0.3)",
+                ? "2px dashed var(--error)"
+                : "2px dashed var(--primary-border)",
               background: dragOver
-                ? "rgba(59,130,246,0.07)"
-                : "rgba(13,20,38,0.6)",
-              boxShadow: dragOver ? "0 0 24px rgba(59,130,246,0.15)" : "none",
+                ? "var(--primary-glow)"
+                : "var(--card)",
+              boxShadow: dragOver ? "0 0 24px var(--primary-glow)" : "none",
             }}
           >
             <input
@@ -86,21 +86,21 @@ export default function UploadBox({ onFileSelect }) {
               animate={{ scale: dragOver ? 1.08 : 1 }}
               transition={{ duration: 0.2 }}
               className="w-20 h-20 rounded-2xl flex items-center justify-center"
-              style={{ background: "rgba(37,99,235,0.12)", border: "1px solid rgba(37,99,235,0.25)" }}
+              style={{ background: "var(--primary-glow)", border: "1px solid var(--primary-border)" }}
             >
-              <Upload size={36} color={dragOver ? "#60a5fa" : "#3b82f6"} />
+              <Upload size={36} color="var(--primary)" />
             </motion.div>
             <div className="text-center">
-              <p className="text-lg font-semibold mb-1" style={{ color: "#e2e8f0" }}>
+              <p className="text-lg font-semibold mb-1" style={{ color: "var(--on-surface)" }}>
                 {dragOver ? "Drop your PDF here" : "Drag & Drop your PDF here"}
               </p>
-              <p className="text-sm mb-3" style={{ color: "#64748b" }}>
+              <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>
                 or{" "}
-                <span style={{ color: "#60a5fa", textDecoration: "underline" }}>
+                <span style={{ color: "var(--primary)", textDecoration: "underline" }}>
                   browse to upload
                 </span>
               </p>
-              <p className="text-xs" style={{ color: "#475569" }}>
+              <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
                 Supports: PDF only · Max size: 50 MB
               </p>
             </div>
@@ -113,26 +113,26 @@ export default function UploadBox({ onFileSelect }) {
             exit={{ opacity: 0 }}
             className="rounded-2xl p-5 flex items-center gap-4"
             style={{
-              background: "rgba(16,185,129,0.06)",
-              border: "1px solid rgba(16,185,129,0.25)",
+              background: "var(--success-glow)",
+              border: "1px solid var(--success)",
             }}
           >
             <div
               className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(16,185,129,0.12)" }}
+              style={{ background: "var(--success-glow)" }}
             >
-              <FileText size={26} color="#10b981" />
+              <FileText size={26} color="var(--success)" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-sm mb-0.5 truncate" style={{ color: "#f1f5f9" }}>
+              <p className="font-semibold text-sm mb-0.5 truncate" style={{ color: "var(--on-surface)" }}>
                 {file.name}
               </p>
-              <p className="text-xs" style={{ color: "#64748b" }}>
+              <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                 {(file.size / (1024 * 1024)).toFixed(2)} MB · PDF Document
               </p>
               <div className="flex items-center gap-1.5 mt-1.5">
-                <CheckCircle size={13} color="#10b981" />
-                <span className="text-xs font-medium" style={{ color: "#10b981" }}>
+                <CheckCircle size={13} color="var(--success)" />
+                <span className="text-xs font-medium" style={{ color: "var(--success)" }}>
                   Ready to upload
                 </span>
               </div>
@@ -140,9 +140,9 @@ export default function UploadBox({ onFileSelect }) {
             <button
               onClick={clearFile}
               className="p-1.5 rounded-lg transition-colors"
-              style={{ color: "#94a3b8" }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#ef4444")}
-              onMouseLeave={e => (e.currentTarget.style.color = "#94a3b8")}
+              style={{ color: "var(--text-muted)" }}
+              onMouseEnter={e => (e.currentTarget.style.color = "var(--error)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "var(--text-muted)")}
             >
               <X size={18} />
             </button>

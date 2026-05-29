@@ -27,7 +27,7 @@ export default function HomePage() {
           }}
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-20 flex flex-col items-center text-center gap-8">
+        <div className="relative content-container pt-24 pb-20 flex flex-col items-center text-center gap-8">
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -135,26 +135,27 @@ export default function HomePage() {
       </section>
 
       {/* ── Features Grid ─────────────────────────────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <section className="content-container landing-section" style={{ display: "flex", flexDirection: "column", gap: "3.5rem" }}>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center"
+          style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#3b82f6" }}>
+          <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--primary)" }}>
             Core Features
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold font-display" style={{ color: "var(--on-surface)" }}>
             Everything You Need to Understand Legal Documents
           </h2>
-          <p className="text-base mt-3 max-w-2xl mx-auto" style={{ color: "var(--text-muted)" }}>
+          <p className="text-base max-w-2xl mx-auto" style={{ color: "var(--text-muted)" }}>
             NyayaSaar combines retrieval-augmented generation with a legal query classifier to deliver
             accurate, transparent, and source-grounded legal information.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {features.map((f, i) => (
             <FeatureCard
               key={f.title}
@@ -169,58 +170,63 @@ export default function HomePage() {
       </section>
 
       {/* ── How it Works ──────────────────────────────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
+      <section className="content-container landing-section" style={{ display: "flex", flexDirection: "column", gap: "4rem" }}>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center"
+          style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#d4a843" }}>
+          <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--primary)" }}>
             How It Works
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold font-display" style={{ color: "var(--on-surface)" }}>
             From Upload to Insight in Seconds
           </h2>
         </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          {[
-            { step: "01", title: "Upload PDF", desc: "Drag & drop your legal PDF document.", icon: FileUp, color: "#3b82f6" },
-            { step: "02", title: "Auto-Classify", desc: "AI detects the legal domain with confidence score.", icon: Tag, color: "#a78bfa" },
-            { step: "03", title: "Ask & Summarize", desc: "Query in plain English, get source-grounded answers.", icon: MessageSquare, color: "#10b981" },
-            { step: "04", title: "Understand", desc: "Read simplified explanations and source references.", icon: Sparkles, color: "#d4a843" },
-          ].map((s, i) => (
-            <motion.div
-              key={s.step}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              viewport={{ once: true }}
-              className="relative flex-1 min-w-[200px] flex flex-col items-center text-center gap-4 p-6 rounded-2xl transition-all duration-200"
-              style={{
-                background: "var(--card)",
-                border: "1px solid var(--card-border)",
-                boxShadow: "var(--shadow-blue)",
-              }}
-            >
-              <div
-                className="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm"
-                style={{ background: "var(--secondary)", color: "var(--on-secondary)", border: "1px solid var(--secondary-border)" }}
+
+        <div className="timeline-container">
+          {/* Connecting line */}
+          <div className="timeline-line" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-10 lg:gap-6 relative z-10">
+            {[
+              { step: "01", title: "Upload PDF", desc: "Drag & drop your legal PDF document.", icon: FileUp },
+              { step: "02", title: "Auto-Classify", desc: "AI detects the legal domain with confidence score.", icon: Tag },
+              { step: "03", title: "Ask & Summarize", desc: "Query in plain English, get source-grounded answers.", icon: MessageSquare },
+              { step: "04", title: "Understand", desc: "Read simplified explanations and source references.", icon: Sparkles },
+            ].map((s, i) => (
+              <motion.div
+                key={s.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                viewport={{ once: true }}
+                className="flex flex-col items-center text-center gap-4 h-full"
               >
-                Step {s.step}
-              </div>
-              <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center mt-2"
-                style={{ background: "var(--primary-glow)", border: "1px solid var(--primary-border)" }}
-              >
-                <s.icon size={26} color={s.color} />
-              </div>
-              <div>
-                <p className="font-semibold text-sm mb-1" style={{ color: "#e2e8f0" }}>{s.title}</p>
-                <p className="text-xs" style={{ color: "var(--text-muted)" }}>{s.desc}</p>
-              </div>
-            </motion.div>
-          ))}
+                {/* Stepper Circle Node */}
+                <div className="step-node">
+                  {s.step}
+                </div>
+
+                {/* Card Container */}
+                <div className="timeline-card">
+                  <div className="timeline-card-icon">
+                    <s.icon size={20} className="timeline-icon" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm mb-1.5" style={{ color: "var(--on-surface)" }}>
+                      {s.title}
+                    </h3>
+                    <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                      {s.desc}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* Final CTA */}
@@ -228,7 +234,7 @@ export default function HomePage() {
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mt-16"
+          className="text-center mt-12"
         >
           <Link to="/upload" className="btn-primary text-base" style={{ padding: "1rem 2.5rem" }}>
             <FileUp size={18} />

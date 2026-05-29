@@ -83,29 +83,29 @@ export default function AssistantPage() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-64px)] overflow-hidden" style={{ background: "var(--navy)" }}>
+    <div className="flex h-[calc(100vh-64px)] overflow-hidden" style={{ background: "var(--background)" }}>
       {/* Sidebar */}
       <Sidebar document={doc} />
 
       {/* Main */}
       <main className="flex-1 min-w-0 overflow-y-auto h-full">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+        <div className="max-w-4xl mx-auto px-6 py-12">
           {/* Mobile Header Banner (lg:hidden) */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             className="lg:hidden mb-6 p-4 rounded-xl flex flex-col gap-3"
             style={{
-              background: "rgba(17,24,39,0.8)",
-              border: "1px solid rgba(59,130,246,0.15)",
+              background: "var(--card)",
+              border: "1px solid var(--card-border)",
             }}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-glow">
+                <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--primary)" }}>
                   Document Details
                 </span>
-                <h2 className="text-sm font-semibold truncate text-white mt-0.5">
+                <h2 className="text-sm font-semibold truncate mt-0.5" style={{ color: "var(--on-surface)" }}>
                   {doc?.name || "Employment_Agreement.pdf"}
                 </h2>
               </div>
@@ -118,18 +118,18 @@ export default function AssistantPage() {
               </Link>
             </div>
             
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2.5" style={{ borderTop: "1px solid rgba(59,130,246,0.1)" }}>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2.5" style={{ borderTop: "1px solid var(--card-border)" }}>
               <div className="flex items-center gap-1.5 text-xs text-secondary">
                 <span style={{ color: "var(--text-muted)", fontSize: "11px" }}>Pages:</span>
-                <span className="font-semibold">{doc?.pages || 12}</span>
+                <span className="font-semibold" style={{ color: "var(--on-surface)" }}>{doc?.pages || 12}</span>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-secondary">
                 <span style={{ color: "var(--text-muted)", fontSize: "11px" }}>Size:</span>
-                <span className="font-semibold">{doc?.size || "2.4 MB"}</span>
+                <span className="font-semibold" style={{ color: "var(--on-surface)" }}>{doc?.size || "2.4 MB"}</span>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-secondary">
                 <span style={{ color: "var(--text-muted)", fontSize: "11px" }}>Category:</span>
-                <span className="text-blue-glow font-semibold">{doc?.category || "Employment Agreement"}</span>
+                <span className="font-semibold" style={{ color: "var(--primary)" }}>{doc?.category || "Employment Agreement"}</span>
               </div>
             </div>
           </motion.div>
@@ -146,7 +146,7 @@ export default function AssistantPage() {
                 Assistant Dashboard
               </p>
             </div>
-            <h1 className="text-2xl font-bold font-display" style={{ color: "#f1f5f9" }}>
+            <h1 className="text-2xl font-bold font-display" style={{ color: "var(--on-surface)" }}>
               Analyze Your Document
             </h1>
             <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
@@ -187,12 +187,12 @@ export default function AssistantPage() {
                   >
                     <div
                       className="w-16 h-16 rounded-2xl flex items-center justify-center"
-                      style={{ background: "rgba(37,99,235,0.12)" }}
+                      style={{ background: "var(--primary-glow)", border: "1px solid var(--primary-border)" }}
                     >
-                      <FileText size={30} color="#3b82f6" />
+                      <FileText size={30} color="var(--primary)" />
                     </div>
                     <div>
-                      <p className="text-lg font-semibold mb-2" style={{ color: "#e2e8f0" }}>
+                      <p className="text-lg font-semibold mb-2" style={{ color: "var(--on-surface)" }}>
                         Ready to Generate Summary
                       </p>
                       <p className="text-sm" style={{ color: "var(--text-muted)" }}>
@@ -336,7 +336,7 @@ export default function AssistantPage() {
                   </p>
                   <span
                     className="text-xs px-2.5 py-1 rounded-full font-medium"
-                    style={{ background: "rgba(59,130,246,0.1)", color: "#60a5fa" }}
+                    style={{ background: "var(--primary-glow)", color: "var(--primary)", border: "1px solid var(--primary-border)" }}
                   >
                     FAISS Vector Search
                   </span>

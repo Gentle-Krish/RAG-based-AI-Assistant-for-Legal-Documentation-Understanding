@@ -9,13 +9,13 @@ export default function Loader({ text = "Processing…", size = "md" }) {
           <motion.div
             key={i}
             className={`${dotSize} rounded-full`}
-            style={{ background: "#3b82f6" }}
+            style={{ background: "var(--primary)" }}
             animate={{ y: [0, -8, 0], opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.18 }}
           />
         ))}
       </div>
-      <p className="text-sm" style={{ color: "#94a3b8" }}>{text}</p>
+      <p className="text-sm" style={{ color: "var(--text-muted)" }}>{text}</p>
     </div>
   );
 }

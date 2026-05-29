@@ -14,19 +14,19 @@ export function MessageBubble({ role, content, timestamp }) {
       {!isUser && (
         <div
           className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
-          style={{ background: "linear-gradient(135deg,#1d4ed8,#2563eb)" }}
+          style={{ background: "linear-gradient(135deg, var(--primary), var(--secondary))" }}
         >
-          <Scale size={14} color="#fff" />
+          <Scale size={14} color="var(--on-primary)" />
         </div>
       )}
       <div className={isUser ? "chat-bubble-user" : "chat-bubble-ai"}>
-        <p className="text-sm leading-relaxed" style={{ color: isUser ? "#fff" : "#e2e8f0" }}>
+        <p className="text-sm leading-relaxed" style={{ color: isUser ? "var(--on-primary)" : "var(--on-surface)" }}>
           {content}
         </p>
         {timestamp && (
           <p
             className="text-xs mt-1.5"
-            style={{ color: isUser ? "rgba(255,255,255,0.55)" : "#475569" }}
+            style={{ color: isUser ? "rgba(255,255,255,0.7)" : "var(--text-secondary)" }}
           >
             {timestamp}
           </p>
@@ -35,7 +35,7 @@ export function MessageBubble({ role, content, timestamp }) {
       {isUser && (
         <div
           className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1 text-xs font-bold"
-          style={{ background: "rgba(59,130,246,0.2)", color: "#60a5fa" }}
+          style={{ background: "var(--primary-glow)", color: "var(--primary)", border: "1px solid var(--primary-border)" }}
         >
           U
         </div>
@@ -61,14 +61,14 @@ export default function ChatBox({ onSend, disabled }) {
     <div
       className="flex gap-2 p-2 rounded-xl"
       style={{
-        background: "rgba(13,20,38,0.8)",
-        border: "1px solid rgba(59,130,246,0.2)",
+        background: "var(--card)",
+        border: "1px solid var(--card-border)",
       }}
     >
       <textarea
         id="chat-input"
         className="flex-1 bg-transparent resize-none text-sm outline-none px-2 py-1.5"
-        style={{ color: "#e2e8f0", minHeight: "44px", maxHeight: "120px" }}
+        style={{ color: "var(--on-surface)", minHeight: "44px", maxHeight: "120px" }}
         placeholder="Ask a question about this legal document…"
         rows={1}
         onKeyDown={handleKeyDown}
